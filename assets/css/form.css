@@ -1,0 +1,56 @@
+/* ============================================================
+   MILLENIUM RING · form.css
+   Estilos para el formulario de alta de clan
+   ============================================================ */
+
+.form-row { display: flex; gap: 16px; margin-bottom: 16px; }
+.form-row .form-group { flex: 1; }
+.form-group { display: flex; flex-direction: column; margin-bottom: 16px; }
+
+.form-group label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  color: var(--parchment);
+  font-family: var(--body);
+  font-size: 14px;
+  padding: 10px 14px;
+  width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201,162,39,.15);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(168,155,126,.4); }
+
+.form-error {
+  color: var(--ember);
+  font-family: var(--mono);
+  font-size: 11px;
+  margin-top: 10px;
+  min-height: 16px;
+}
+
+@media (max-width: 600px) {
+  .form-row { flex-direction: column; gap: 0; }
+  .form-group[style*="max-width"] { max-width: 100% !important; }
+}

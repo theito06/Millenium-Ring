@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Millenium Ring · Club Competitivo Yu-Gi-Oh!</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/layout.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <link rel="stylesheet" href="./assets/css/modal.css">
+  <link rel="stylesheet" href="./assets/css/bracket.css">
+  <link rel="stylesheet" href="./assets/css/form.css">
+  <link rel="stylesheet" href="./assets/css/phase1.css">
+  <link rel="stylesheet" href="./assets/css/mobile-menu.css">
+</head>
+<body>
+
+<header class="site-header">
+  <button class="logo" data-nav="home" aria-label="Inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e8c258"/>
+          <stop offset="100%" stop-color="#8a6a10"/>
+        </linearGradient>
+      </defs>
+      <circle cx="20" cy="20" r="18" fill="none" stroke="url(#lg)" stroke-width="1.5"/>
+      <path d="M 8 20 Q 20 9 32 20 Q 20 31 8 20 Z" fill="none" stroke="#e8c258" stroke-width="1.3"/>
+      <circle cx="20" cy="20" r="3.5" fill="#e8c258"/>
+      <circle cx="20" cy="20" r="1.5" fill="#0a0806"/>
+    </svg>
+    <span class="logo-text">MILLENIUM <b>RING</b></span>
+  </button>
+
+  <!-- Navegación de escritorio -->
+  <nav>
+    <button data-nav="home" class="active">Inicio</button>
+    <button data-nav="clanes">Clanes</button>
+    <button data-nav="ligas">Ligas</button>
+    <button data-nav="rankings">Rankings</button>
+    <button data-nav="recursos">Recursos</button>
+  </nav>
+
+  <!-- Contenedor de acciones de escritorio -->
+  <div class="header-actions desktop-only" id="header-actions"></div>
+
+  <!-- Botón Hamburguesa (Solo móvil) -->
+  <button class="mobile-menu-toggle" aria-label="Abrir menú">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+</header>
+
+<!-- Menú Lateral y Overlay (Ocultos por defecto) -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-sidebar" id="mobile-sidebar"></div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track"></div>
+</div>
+
+<main>
+
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="hero-text">
+        <div class="kicker">Club competitivo · Temporada VI</div>
+        <h1 class="hero-title">
+          <span class="line">FORJAMOS</span>
+          <span class="line gold">LEYENDAS</span>
+          <span class="line">EN CADA DUELO</span>
+        </h1>
+        <p class="hero-desc">
+          Millenium Ring es la liga de clanes que reúne a duelistas de
+          Master Duel bajo un solo estandarte. <em>Aquí no se juega por puntos: se juega por honor.</em>
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" data-nav="clanes">Explorar Clanes →</button>
+          <button class="btn-ghost" data-nav="ligas">Ver la Liga</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg class="ring" viewBox="0 0 240 240" aria-label="Anillo del Milenio">
+          <defs>
+            <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e8c258" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#c9a227" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e8c258"/>
+              <stop offset="50%" stop-color="#c9a227"/>
+              <stop offset="100%" stop-color="#8a6a10"/>
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="115" fill="url(#ringGlow)" opacity=".45"/>
+          <g class="ring-outer">
+            <circle cx="120" cy="120" r="105" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+            <circle cx="120" cy="120" r="96" fill="none" stroke="#c9a227" stroke-width=".8" opacity=".5"/>
+            <g stroke="#c9a227" stroke-width="2" stroke-linecap="round">
+              <line x1="120" y1="14" x2="120" y2="30"/>
+              <line x1="120" y1="210" x2="120" y2="226"/>
+              <line x1="14" y1="120" x2="30" y2="120"/>
+              <line x1="210" y1="120" x2="226" y2="120"/>
+              <line x1="45" y1="45" x2="56" y2="56"/>
+              <line x1="184" y1="184" x2="195" y2="195"/>
+              <line x1="195" y1="45" x2="184" y2="56"/>
+              <line x1="45" y1="195" x2="56" y2="184"/>
+            </g>
+            <g fill="#c9a227">
+              <polygon points="120,42 125,52 115,52"/>
+              <polygon points="120,198 125,188 115,188"/>
+              <circle cx="42" cy="120" r="3"/>
+              <circle cx="198" cy="120" r="3"/>
+            </g>
+          </g>
+          <g class="eye">
+            <path d="M 58 120 Q 120 62 182 120 Q 120 178 58 120 Z"
+                  fill="none" stroke="#e8c258" stroke-width="2.5"/>
+            <ellipse cx="120" cy="120" rx="17" ry="17" fill="url(#goldGrad)"/>
+            <circle cx="120" cy="120" r="7" fill="#0a0806"/>
+            <circle cx="123" cy="117" r="2" fill="#e8c258"/>
+            <g stroke="#c9a227" stroke-width="1.5" stroke-linecap="round">
+              <line x1="120" y1="99" x2="120" y2="91"/>
+              <line x1="141" y1="103" x2="147" y2="97"/>
+              <line x1="99" y1="103" x2="93" y2="97"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stats" id="stats-container">
+      <div class="stat"><span class="stat-num" data-count="24">0</span><span class="stat-label">Clanes activos</span></div>
+      <div class="stat"><span class="stat-num" data-count="187">0</span><span class="stat-label">Duelistas</span></div>
+      <div class="stat"><span class="stat-num" data-count="1284">0</span><span class="stat-label">Duelos jugados</span></div>
+      <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">Temporadas</span></div>
+    </div>
+
+    <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div class="section-kicker">Directorio · Temporada VI</div>
+        <h2 class="section-title">Clanes de la arena</h2>
+        <p class="section-sub">Cada clan es una hermandad con su propia historia, roster y trofeos. Filtra por plataforma y elige a tus rivales.</p>
+      </div>
+      <button class="btn-primary" data-action="new-clan">+ Fundar Clan</button>
+    </div>
+
+    <div class="features">
+      <div class="feature" data-nav="clanes">
+        <div class="feature-num">01 / EQUIPOS</div>
+        <h3>Clanes</h3>
+        <p>Encuentra tu equipo, revisa plantillas y descubre quién domina el metajuego.</p>
+        <div class="arrow">→</div>
+      </div>
+      <div class="feature" data-nav="ligas">
+        <div class="feature-num">02 / TORNEO</div>
+        <h3>Ligas</h3>
+        <p>Calendarios, brackets y reglamento de cada temporada activa.</p>
+        <div class="arrow">→</div>
+      </div>
+      <div class="feature" data-nav="rankings">
+        <div class="feature-num">03 / GLORIA</div>
+        <h3>Rankings</h3>
+        <p>Clasificación individual y por clanes, actualizada tras cada jornada.</p>
+        <div class="arrow">→</div>
+      </div>
+      <div class="feature" data-nav="recursos">
+        <div class="feature-num">04 / GUÍA</div>
+        <h3>Recursos</h3>
+        <p>Banlist, formatos, guías de introducción y el reglamento completo.</p>
+        <div class="arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="clanes">
+    <div class="section-head">
+      <div class="section-kicker">Directorio · Temporada VI</div>
+      <h2 class="section-title">Clanes de la arena</h2>
+      <p class="section-sub">Cada clan es una hermandad con su propia historia, roster y trofeos. Filtra por plataforma y elige a tus rivales.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="md">Master Duel</button>
+    </div>
+
+   <div class="clan-grid" id="clan-grid"></div>
+   
+  </section>
+
+  <section class="page" id="ligas">
+    <div class="section-head">
+      <div class="section-kicker">Competición · Temporada VI</div>
+      <h2 class="section-title">Ligas y torneos</h2>
+      <p class="section-sub">Tres frentes abiertos: la liga regular, el relámpago de diciembre y el archivo de campeones pasados.</p>
+    </div>
+
+<div class="league-hero" id="league-hero-container"></div>
+
+<div class="league-list" id="torneos-container"></div>
+
+<div style="margin-top:60px;">
+  <div class="section-head">
+    <div class="section-kicker">Fase eliminatoria</div>
+    <h2 class="section-title">Bracket de la copa</h2>
+  </div>
+  <div id="bracket-container"></div>
+</div>
+
+  </section>
+
+  <section class="page" id="rankings">
+    <div class="section-head">
+      <div class="section-kicker">Clasificación · Temporada VI</div>
+      <h2 class="section-title">El salón de la gloria</h2>
+      <p class="section-sub">Los rankings se actualizan tras cada jornada validada por los árbitros del club.</p>
+    </div>
+
+    <div class="rank-tabs">
+      <button class="rank-tab active" data-rank="players">Duelistas</button>
+      <button class="rank-tab" data-rank="clans">Clanes</button>
+    </div>
+
+<div class="rank-view active" id="rank-players"></div>
+
+<div class="rank-view" id="rank-clans"></div>
+
+  </section>
+
+  <section class="page" id="recursos">
+    <div class="section-head">
+      <div class="section-kicker">Guía del duelista</div>
+      <h2 class="section-title">Recursos y reglamento</h2>
+      <p class="section-sub">Todo lo que necesitas saber antes de inscribirte en tu primer torneo.</p>
+    </div>
+
+    <div class="recursos-grid">
+      <div class="recurso-card">
+        <span class="icon">♛</span>
+        <h3>Banlist vigente</h3>
+        <p>Lista de cartas prohibidas y limitadas según el formato de la liga (Banlist diciembre 2026).</p>
+      </div>
+      <div class="recurso-card">
+        <span class="icon">⚔</span>
+        <h3>Cómo empezar</h3>
+        <p>Pasos para registrarte, elegir clan y disputar tu primer duelo oficial dentro de la comunidad.</p>
+      </div>
+      <div class="recurso-card">
+        <span class="icon">◈</span>
+        <h3>Reglamento completo</h3>
+        <p>Normas de disputa, resolución de conflictos, formato de reporte y sanciones.</p>
+      </div>
+      <div class="recurso-card">
+        <span class="icon">✦</span>
+        <h3>Guía de formatos</h3>
+        <p>Diferencias entre Bo1, Bo3, Round Robin y Eliminación Directa. Cuál elegir y por qué.</p>
+      </div>
+      <div class="recurso-card">
+        <span class="icon">✉</span>
+        <h3>Discord oficial</h3>
+        <p>El centro de operaciones del club. Aquí se organizan duelos y se resuelven incidencias.</p>
+      </div>
+      <div class="recurso-card">
+        <span class="icon">⚑</span>
+        <h3>Crear un clan</h3>
+        <p>Requisitos mínimos, cómo registrar tu equipo y cómo postular miembros nuevos.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" id="perfil"></section>
+  <section class="page" id="admin"></section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">
+    <div class="logo-text">MILLENIUM <b>RING</b></div>
+    <p>Comunidad independiente de duelistas. No afiliada a Konami. Hecha por y para quienes aún creen en el corazón de las cartas.</p>
+  </div>
+  <div class="footer-meta">
+    <p><b>BETA</b> v0.3 · Temporada VI</p>
+    <p>Última actualización: diciembre 2026</p>
+    <p>Theito Design</p>
+    <p>✦ forjado en la arena ✦</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./assets/js/admins.js" defer></script>
+<script src="./assets/js/data.js" defer></script>
+<script src="./assets/js/repository.js" defer></script>
+<script src="./assets/js/auth.js" defer></script>
+<script src="./assets/js/notifications.js" defer></script>
+<script src="./assets/js/ui.js" defer></script>
+<script src="./assets/js/render.js" defer></script>
+<script src="./assets/js/header.js" defer></script>
+<script src="./assets/js/filters.js" defer></script>
+<script src="./assets/js/clan-detail.js" defer></script>
+<script src="./assets/js/clan-form.js" defer></script>
+<script src="./assets/js/bracket.js" defer></script>
+<script src="./assets/js/admin-panel.js" defer></script>
+<script src="./assets/js/perfil.js" defer></script>
+<script src="./assets/js/auth-modal.js" defer></script>
+<script src="./assets/js/router.js" defer></script>
+<script src="./assets/js/main.js" defer></script>
+
+</body>
+</html>
